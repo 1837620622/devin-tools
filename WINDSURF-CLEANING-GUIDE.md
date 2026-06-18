@@ -1,7 +1,7 @@
 # Windsurf 与 macOS 清理参考手册
 
 > 针对 **"Cascade 对话长就卡顿"** 和 **"绕过限速/刷新会话"** 两大核心诉求整理。
-> 作者：传康Kk · GitHub: <https://github.com/1837620622/windsurf-fix-tool>
+> 作者：传康Kk · GitHub: <https://github.com/1837620622/devin>
 
 ## 0. 运行模式（重要）
 
@@ -198,4 +198,4 @@ A：Windsurf 官方没有"清对话"按钮，但社区反馈显示 Cascade 的�
 ---
 
 **作者**：传康Kk · 微信 1837620622 · 邮箱 chuankangkk1@gmail.com
-**GitHub**：<https://github.com/1837620622/windsurf-fix-tool>
+**GitHub**：<https://github.com/1837620622/devin>
