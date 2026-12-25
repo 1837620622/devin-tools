@@ -197,5 +197,5 @@ A：Windsurf 官方没有"清对话"按钮，但社区反馈显示 Cascade 的�
 
 ---
 
-**作者**：传康Kk · 微信 1837620622 · 邮箱 chuankangkk1@gmail.com
+**作者**：传康Kk · 邮箱 chuankangkk1@gmail.com
 **GitHub**：<https://github.com/1837620622/devin-tools>
