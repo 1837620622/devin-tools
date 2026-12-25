@@ -309,7 +309,6 @@ sudo chmod 4755 /path/to/windsurf/chrome-sandbox
 
 ## 作者
 
-- 微信：`1837620622`（传康Kk）
 - 邮箱：`chuankangkk1@gmail.com`
 - 咸鱼 / B 站：`万能程序员`
 
