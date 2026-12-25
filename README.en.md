@@ -329,7 +329,6 @@ sure these domains are reachable:
 
 ## Author
 
-- WeChat: `1837620622` (传康Kk)
 - Email: `chuankangkk1@gmail.com`
 - Xianyu / Bilibili: `万能程序员`
 
