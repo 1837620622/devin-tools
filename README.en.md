@@ -75,7 +75,7 @@ docs, Electron storage behavior, and official PowerShell encoding guidance.
 | `fix-windsurf-win.ps1` | Main Windows repair script |
 | `fix-windsurf-win.bat` | Windows launcher for the PowerShell version |
 | `macos-safe-cleanup.sh` | macOS system and developer cache cleanup script |
-| `WINDSURF-CLEANING-GUIDE.md` | Guide for cleanup, lag, and device-ID modes |
+| `DEVIN-CLEANING-GUIDE.md` | Guide for cleanup, lag, and device-ID modes |
 | `README.md` | Chinese documentation |
 | `README.en.md` | English documentation |
 
@@ -136,7 +136,7 @@ chmod +x macos-safe-cleanup.sh
 5. Treat `cascade` cleanup as a last resort for severe startup failures.
 
 If you are specifically working on long-chat lag, also read the
-[Windsurf cleaning guide](./WINDSURF-CLEANING-GUIDE.md).
+[Windsurf cleaning guide](./DEVIN-CLEANING-GUIDE.md).
 
 ## Runtime Modes
 
@@ -325,7 +325,7 @@ sure these domains are reachable:
 - [Windsurf Terminal Documentation](https://docs.windsurf.com/windsurf/terminal)
 - [Windsurf MCP Documentation](https://docs.windsurf.com/windsurf/cascade/mcp)
 - [PowerShell File Encoding Guidance](https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/vscode/understanding-file-encoding?view=powershell-7.5)
-- [Windsurf cleaning guide](./WINDSURF-CLEANING-GUIDE.md)
+- [Windsurf cleaning guide](./DEVIN-CLEANING-GUIDE.md)
 
 ## Author
 
