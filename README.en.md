@@ -49,16 +49,16 @@ docs, Electron storage behavior, and official PowerShell encoding guidance.
 ## Feature Matrix
 
 - macOS:
-  `fix-windsurf-mac.sh`
+  `fix-devin-mac.sh`
   Includes startup cache cleanup, deep runtime cleanup, MCP diagnostics,
   terminal fixes, ID reset, AI tool cleanup, conversation archiving, and
   long-chat lag diagnosis.
 - Linux:
-  `fix-windsurf-linux.sh`
+  `fix-devin-linux.sh`
   Includes startup cache cleanup, `chrome-sandbox` repair, systemd OSC
   troubleshooting, MCP diagnostics, and ID reset.
 - Windows:
-  `fix-windsurf-win.ps1`
+  `fix-devin-win.ps1`
   Includes startup cache cleanup, execution policy repair, update and network
   checks, deep runtime cleanup, and ID reset.
 - macOS system cleanup:
@@ -70,10 +70,10 @@ docs, Electron storage behavior, and official PowerShell encoding guidance.
 
 | File | Purpose |
 | --- | --- |
-| `fix-windsurf-mac.sh` | Main macOS repair script |
-| `fix-windsurf-linux.sh` | Main Linux repair script |
-| `fix-windsurf-win.ps1` | Main Windows repair script |
-| `fix-windsurf-win.bat` | Windows launcher for the PowerShell version |
+| `fix-devin-mac.sh` | Main macOS repair script |
+| `fix-devin-linux.sh` | Main Linux repair script |
+| `fix-devin-win.ps1` | Main Windows repair script |
+| `fix-devin-win.bat` | Windows launcher for the PowerShell version |
 | `macos-safe-cleanup.sh` | macOS system and developer cache cleanup script |
 | `DEVIN-CLEANING-GUIDE.md` | Guide for cleanup, lag, and device-ID modes |
 | `README.md` | Chinese documentation |
@@ -85,30 +85,30 @@ docs, Electron storage behavior, and official PowerShell encoding guidance.
 
 ```bash
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
-chmod +x fix-windsurf-mac.sh
-./fix-windsurf-mac.sh
+cd devin-tools
+chmod +x fix-devin-mac.sh
+./fix-devin-mac.sh
 ```
 
 ### Linux Launch
 
 ```bash
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
-chmod +x fix-windsurf-linux.sh
-./fix-windsurf-linux.sh
+cd devin-tools
+chmod +x fix-devin-linux.sh
+./fix-devin-linux.sh
 ```
 
 ### Windows Launch
 
 ```powershell
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
+cd devin-tools
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-.\fix-windsurf-win.ps1
+.\fix-devin-win.ps1
 ```
 
-`fix-windsurf-win.ps1` is stored as `UTF-8 with BOM` for compatibility with
+`fix-devin-win.ps1` is stored as `UTF-8 with BOM` for compatibility with
 Windows PowerShell 5.1 when Chinese text is present. `GBK` is not recommended
 because it depends on the local system code page and is less reliable across
 GitHub, VS Code, and cross-platform environments.
@@ -117,7 +117,7 @@ GitHub, VS Code, and cross-platform environments.
 
 ```bash
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
+cd devin-tools
 chmod +x macos-safe-cleanup.sh
 ./macos-safe-cleanup.sh
 ```
@@ -152,13 +152,13 @@ The main scripts now support two modes:
 Examples:
 
 ```bash
-FORCE_RESET_ID=0 bash fix-windsurf-mac.sh
-FORCE_RESET_ID=0 bash fix-windsurf-linux.sh
+FORCE_RESET_ID=0 bash fix-devin-mac.sh
+FORCE_RESET_ID=0 bash fix-devin-linux.sh
 ```
 
 ```powershell
 $env:FORCE_RESET_ID="0"
-.\fix-windsurf-win.ps1
+.\fix-devin-win.ps1
 ```
 
 Both modes keep `cascade/*.pb` conversation history. The difference is whether

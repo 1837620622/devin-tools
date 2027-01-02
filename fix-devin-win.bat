@@ -180,7 +180,7 @@ goto continue
 echo.
 echo %BLUE%[信息]%NC% 启动 PowerShell 版本工具...
 echo.
-powershell -ExecutionPolicy Bypass -File "%~dp0fix-windsurf-win.ps1"
+powershell -ExecutionPolicy Bypass -File "%~dp0fix-devin-win.ps1"
 goto continue
 
 :invalid_option

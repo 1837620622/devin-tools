@@ -2,7 +2,7 @@
 # Windsurf 修复工具 - Windows 版本 (PowerShell)
 # 用于修复 Windsurf IDE 卡顿、Shell无法连接等常见问题
 # 基于官方文档: https://docs.windsurf.com/troubleshooting/windsurf-common-issues
-# 使用方法: 以管理员身份运行 PowerShell，执行 .\fix-windsurf-win.ps1
+# 使用方法: 以管理员身份运行 PowerShell，执行 .\fix-devin-win.ps1
 # 作者: 传康KK
 # GitHub: https://github.com/1837620622/windsurf-fix-tool
 # ============================================================================
@@ -77,7 +77,7 @@ function Write-Header {
         Write-Host "  ⚠ 重置后 Windsurf 会被识别为新设备，可能需要重新登录一次" -ForegroundColor Yellow
         Write-Host "  ⚠ 用途：绕过限速、刷新免费额度、解决服务端缓存异常" -ForegroundColor Yellow
         Write-Host "  如需关闭强制重置：" -NoNewline
-        Write-Host '  $env:FORCE_RESET_ID="0"; .\fix-windsurf-win.ps1' -ForegroundColor Cyan
+        Write-Host '  $env:FORCE_RESET_ID="0"; .\fix-devin-win.ps1' -ForegroundColor Cyan
     }
     Write-Host ""
     Write-Host "[始终保留] 对话和用户数据，任何模式下都不会被清理：" -ForegroundColor Green
@@ -2004,7 +2004,7 @@ except Exception as e:
 # 内部函数: 清理流程末尾统一调用的"强制重置设备 ID"入口
 # 默认行为：强制重置（用户要求）
 # 逃生通道：设置环境变量 FORCE_RESET_ID=0 完全跳过
-#   例：$env:FORCE_RESET_ID=0; .\fix-windsurf-win.ps1
+#   例：$env:FORCE_RESET_ID=0; .\fix-devin-win.ps1
 # ----------------------------------------------------------------------------
 function Invoke-AutoResetAfterClean {
     # 用户主动关闭？
@@ -2022,7 +2022,7 @@ function Invoke-AutoResetAfterClean {
     Write-Host "================ 清理后强制重置 Windsurf 设备 ID ================" -ForegroundColor Cyan
     Write-ColorOutput "此为用户默认行为：每次清理完成后自动重置设备标识" "Warning"
     Write-ColorOutput "预期影响：Windsurf 服务端会识别为新设备，可能需要重新登录一次" "Warning"
-    Write-ColorOutput "如需关闭：下次运行前 `$env:FORCE_RESET_ID='0'; .\fix-windsurf-win.ps1" "Info"
+    Write-ColorOutput "如需关闭：下次运行前 `$env:FORCE_RESET_ID='0'; .\fix-devin-win.ps1" "Info"
     Write-Host ""
 
     # 关闭 Windsurf 才能可靠重置 storage.json

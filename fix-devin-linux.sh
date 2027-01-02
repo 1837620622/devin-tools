@@ -71,7 +71,7 @@ print_header() {
         echo -e "${RED}[当前模式] 强制重置模式${NC}（默认）——所有清理菜单完成后自动重置 Windsurf 设备 ID"
         echo -e "  ${YELLOW}⚠ 重置后 Windsurf 会被识别为新设备，可能需要重新登录一次${NC}"
         echo -e "  ${YELLOW}⚠ 用途：绕过限速、刷新免费额度、解决服务端缓存异常${NC}"
-        echo -e "  如需关闭强制重置：${CYAN}FORCE_RESET_ID=0 bash fix-windsurf-linux.sh${NC}"
+        echo -e "  如需关闭强制重置：${CYAN}FORCE_RESET_ID=0 bash fix-devin-linux.sh${NC}"
     fi
     echo ""
     echo -e "${GREEN}[始终保留]${NC} 对话和用户数据，任何模式下都不会被清理："
@@ -1926,7 +1926,7 @@ monitor_windsurf_processes() {
     echo -e "${CYAN}========== Windsurf 进程 ==========${NC}"
 
     # 过滤出 windsurf 相关进程，排除本脚本自身
-    PROCESS_OUTPUT=$(ps aux | grep -i "[w]indsurf" | grep -v "fix-windsurf-linux.sh")
+    PROCESS_OUTPUT=$(ps aux | grep -i "[w]indsurf" | grep -v "fix-devin-linux.sh")
 
     if [ -n "$PROCESS_OUTPUT" ]; then
         printf "%-8s %-8s %-8s %s\n" "PID" "CPU%" "MEM%" "命令"
@@ -2329,7 +2329,7 @@ auto_reset_after_clean() {
     echo -e "${CYAN}================ 清理后强制重置 Windsurf 设备 ID ================${NC}"
     print_warning "此为用户默认行为：每次清理完成后自动重置设备标识"
     print_warning "预期影响：Windsurf 服务端会识别为新设备，可能需要重新登录一次"
-    print_info   "如需关闭此行为：下次运行前加 FORCE_RESET_ID=0 bash fix-windsurf-linux.sh"
+    print_info   "如需关闭此行为：下次运行前加 FORCE_RESET_ID=0 bash fix-devin-linux.sh"
     echo ""
 
     if pgrep -f "windsurf" &>/dev/null; then

@@ -10,7 +10,7 @@
 | 模式 | 行为 | 如何启用 |
 |:-:|:-|:-|
 | **强制重置（默认）** | 清理完立即重置 ID，重启 Windsurf 可能需要重登 | 直接运行脚本 |
-| **保守模式** | 清理不动 ID，保留登录态 | `FORCE_RESET_ID=0 bash fix-windsurf-mac.sh` |
+| **保守模式** | 清理不动 ID，保留登录态 | `FORCE_RESET_ID=0 bash fix-devin-mac.sh` |
 
 ### 为什么默认强制重置？
 
@@ -37,20 +37,20 @@
 
 ```bash
 # macOS
-FORCE_RESET_ID=0 bash fix-windsurf-mac.sh
+FORCE_RESET_ID=0 bash fix-devin-mac.sh
 
 # Linux
-FORCE_RESET_ID=0 bash fix-windsurf-linux.sh
+FORCE_RESET_ID=0 bash fix-devin-linux.sh
 
 # Windows PowerShell
-$env:FORCE_RESET_ID="0"; .\fix-windsurf-win.ps1
+$env:FORCE_RESET_ID="0"; .\fix-devin-win.ps1
 ```
 
 ## 一、卡顿根因（请按顺序排查）
 
 | 序号 | 根因 | 表现 | 对应治理 |
 |:-:|:-|:-|:-|
-| 1 | **对话历史文件累计过大** | 切换对话、启动慢 | `fix-windsurf-mac.sh` 菜单 **23**（归档） |
+| 1 | **对话历史文件累计过大** | 切换对话、启动慢 | `fix-devin-mac.sh` 菜单 **23**（归档） |
 | 2 | **`state.vscdb` 积累碎片** | 每次点击操作都变卡 | 菜单 **24** 的 VACUUM 步骤 |
 | 3 | **`workspaceStorage/*/state.vscdb` 碎片** | 切换工作区慢 | 菜单 **18/24** 会自动 VACUUM |
 | 4 | **Electron 内核缓存膨胀** | 首次启动慢 | 菜单 **18/20/24** |
@@ -181,8 +181,8 @@ A：Windsurf 官方没有"清对话"按钮，但社区反馈显示 Cascade 的�
 | 频率 | 操作 | 耗时 |
 |:-:|:-|:-:|
 | 每天 | 无需操作 | — |
-| 每周一次 | `fix-windsurf-mac.sh` 菜单 **24**（卡顿诊断 + 一键优化） | 1 分钟 |
-| 每月一次 | `fix-windsurf-mac.sh` 菜单 **20**（一键智能优化） | 2 分钟 |
+| 每周一次 | `fix-devin-mac.sh` 菜单 **24**（卡顿诊断 + 一键优化） | 1 分钟 |
+| 每月一次 | `fix-devin-mac.sh` 菜单 **20**（一键智能优化） | 2 分钟 |
 | 对话 >200MB 时 | 菜单 **23**（对话归档） | 1 分钟 |
 | 每季度一次 | `macos-safe-cleanup.sh`（全量系统清理） | 10 分钟 |
 | 需要重置账号 | 菜单 **17**（重置 ID，注意会重登） | 1 分钟 |

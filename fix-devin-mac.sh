@@ -70,7 +70,7 @@ print_header() {
         echo -e "${RED}[当前模式] 强制重置模式${NC}（默认）——所有清理菜单完成后自动重置 Windsurf 设备 ID"
         echo -e "  ${YELLOW}⚠ 重置后 Windsurf 会被识别为新设备，可能需要重新登录一次${NC}"
         echo -e "  ${YELLOW}⚠ 用途：绕过限速、刷新免费额度、解决服务端缓存异常${NC}"
-        echo -e "  如需关闭强制重置：${CYAN}FORCE_RESET_ID=0 bash fix-windsurf-mac.sh${NC}"
+        echo -e "  如需关闭强制重置：${CYAN}FORCE_RESET_ID=0 bash fix-devin-mac.sh${NC}"
     fi
     echo ""
     echo -e "${GREEN}[始终保留]${NC} 对话和用户数据，任何模式下都不会被清理："
@@ -492,7 +492,7 @@ generate_diagnostic_report() {
         echo ""
 
         echo "## Windsurf 进程信息"
-        WS_PROCESS_INFO=$(ps aux | grep -i "[w]indsurf" | grep -v "fix-windsurf-mac.sh")
+        WS_PROCESS_INFO=$(ps aux | grep -i "[w]indsurf" | grep -v "fix-devin-mac.sh")
         if [ -n "$WS_PROCESS_INFO" ]; then
             echo "$WS_PROCESS_INFO"
         else
@@ -1515,7 +1515,7 @@ SQLEOF
 # 触发时机：菜单 1/2/3/18/20/21/23/24 任一清理类操作完成后
 # 默认行为：强制重置（用户要求，用于绕过限速、刷新会话、伪装新设备）
 # 逃生通道：执行前设置环境变量 FORCE_RESET_ID=0 即可完全跳过
-#   例：FORCE_RESET_ID=0 bash fix-windsurf-mac.sh
+#   例：FORCE_RESET_ID=0 bash fix-devin-mac.sh
 # ----------------------------------------------------------------------------
 auto_reset_after_clean() {
     # 用户主动关闭？
@@ -1533,7 +1533,7 @@ auto_reset_after_clean() {
     echo -e "${CYAN}================ 清理后强制重置 Windsurf 设备 ID ================${NC}"
     print_warning "此为用户默认行为：每次清理完成后自动重置设备标识"
     print_warning "预期影响：Windsurf 服务端会识别为新设备，可能需要重新登录一次"
-    print_info   "如需关闭此行为：下次运行前加 FORCE_RESET_ID=0 bash fix-windsurf-mac.sh"
+    print_info   "如需关闭此行为：下次运行前加 FORCE_RESET_ID=0 bash fix-devin-mac.sh"
     echo ""
 
     # 关闭 Windsurf 才能可靠重置 storage.json
@@ -1929,7 +1929,7 @@ monitor_windsurf_processes() {
     
     echo ""
     echo -e "${CYAN}========== Windsurf 进程 ==========${NC}"
-    PROCESS_OUTPUT=$(ps aux | grep -i "[w]indsurf" | grep -v "fix-windsurf-mac.sh")
+    PROCESS_OUTPUT=$(ps aux | grep -i "[w]indsurf" | grep -v "fix-devin-mac.sh")
     
     if [ -n "$PROCESS_OUTPUT" ]; then
         printf "%-8s %-8s %-8s %s\n" "PID" "CPU%" "MEM%" "命令"

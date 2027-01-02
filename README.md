@@ -47,15 +47,15 @@ MCP 加载失败、缓存膨胀，以及 AI 工具残留垃圾文件问题。
 ## 功能矩阵
 
 - macOS：
-  `fix-windsurf-mac.sh`
+  `fix-devin-mac.sh`
   包含启动缓存清理、深度运行时缓存清理、MCP 诊断、终端修复、
   ID 重置、AI 工具垃圾清理、对话归档、长对话卡顿快速诊断。
 - Linux：
-  `fix-windsurf-linux.sh`
+  `fix-devin-linux.sh`
   包含启动缓存清理、`chrome-sandbox` 修复、systemd OSC 上下文排查、
   MCP 诊断、ID 重置。
 - Windows：
-  `fix-windsurf-win.ps1`
+  `fix-devin-win.ps1`
   包含启动缓存清理、执行策略修复、网络与更新问题排查、深度运行时缓存清理、
   ID 重置。
 - macOS 系统清理：
@@ -66,10 +66,10 @@ MCP 加载失败、缓存膨胀，以及 AI 工具残留垃圾文件问题。
 
 | 文件 | 用途 |
 | --- | --- |
-| `fix-windsurf-mac.sh` | macOS 主修复脚本 |
-| `fix-windsurf-linux.sh` | Linux 主修复脚本 |
-| `fix-windsurf-win.ps1` | Windows 主修复脚本 |
-| `fix-windsurf-win.bat` | Windows 批处理入口，便于直接启动 PowerShell 版本 |
+| `fix-devin-mac.sh` | macOS 主修复脚本 |
+| `fix-devin-linux.sh` | Linux 主修复脚本 |
+| `fix-devin-win.ps1` | Windows 主修复脚本 |
+| `fix-devin-win.bat` | Windows 批处理入口，便于直接启动 PowerShell 版本 |
 | `macos-safe-cleanup.sh` | macOS 系统数据与开发工具缓存清理脚本 |
 | `DEVIN-CLEANING-GUIDE.md` | Windsurf 长对话卡顿、清理边界与设备 ID 模式说明 |
 | `README.md` | 中文说明 |
@@ -81,30 +81,30 @@ MCP 加载失败、缓存膨胀，以及 AI 工具残留垃圾文件问题。
 
 ```bash
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
-chmod +x fix-windsurf-mac.sh
-./fix-windsurf-mac.sh
+cd devin-tools
+chmod +x fix-devin-mac.sh
+./fix-devin-mac.sh
 ```
 
 ### Linux 启动命令
 
 ```bash
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
-chmod +x fix-windsurf-linux.sh
-./fix-windsurf-linux.sh
+cd devin-tools
+chmod +x fix-devin-linux.sh
+./fix-devin-linux.sh
 ```
 
 ### Windows 启动命令
 
 ```powershell
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
+cd devin-tools
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-.\fix-windsurf-win.ps1
+.\fix-devin-win.ps1
 ```
 
-`fix-windsurf-win.ps1` 使用 `UTF-8 with BOM`，用于兼容 Windows
+`fix-devin-win.ps1` 使用 `UTF-8 with BOM`，用于兼容 Windows
 PowerShell 5.1 的中文脚本解析。默认不建议把脚本改成 `GBK`，因为那会依赖
 本机区域代码页，在 GitHub、VS Code 和跨平台环境里更容易再次出现乱码。
 
@@ -112,7 +112,7 @@ PowerShell 5.1 的中文脚本解析。默认不建议把脚本改成 `GBK`，�
 
 ```bash
 git clone https://github.com/1837620622/devin-tools.git
-cd devin
+cd devin-tools
 chmod +x macos-safe-cleanup.sh
 ./macos-safe-cleanup.sh
 ```
@@ -143,13 +143,13 @@ chmod +x macos-safe-cleanup.sh
 示例：
 
 ```bash
-FORCE_RESET_ID=0 bash fix-windsurf-mac.sh
-FORCE_RESET_ID=0 bash fix-windsurf-linux.sh
+FORCE_RESET_ID=0 bash fix-devin-mac.sh
+FORCE_RESET_ID=0 bash fix-devin-linux.sh
 ```
 
 ```powershell
 $env:FORCE_RESET_ID="0"
-.\fix-windsurf-win.ps1
+.\fix-devin-win.ps1
 ```
 
 这两种模式都不会删除 `cascade/*.pb` 对话历史；区别只在于是否额外重置设备标识。
